@@ -45,6 +45,20 @@ gcc@14
 ⋮
 ```
 
+For subsequent installs, use `spack mpd install --incremental` to run
+the CMake install steps without recreating Spack install directories,
+registering packages in the Spack database, or reinstalling the
+environment and its view. This assumes a previous full installation
+has already created those directories and the view tree. Use a full
+install when packages or their Spack specifications have changed.
+
+An incremental install checks that each package's Spack install
+directory has been prepared (it contains `.spack/spec.json`); if one
+has not, for example after `spack mpd refresh` gave a package a new
+hash, a full install is done instead. Files installed for the first
+time (such as a new library) are linked into the environment's default
+view, since an incremental install does not regenerate the view.
+
 > [!TIP]
 > The installation of an MPD project can take a little longer than
 > simply invoking (e.g.) `make install` as Spack artifacts must be
